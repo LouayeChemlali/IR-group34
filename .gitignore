@@ -1,0 +1,35 @@
+# Environments
+.venv/
+venv/
+.env
+.env.*
+!.env.example
+
+# Python
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+
+# Data and models
+data/
+datasets/
+models/
+indices/
+.cache/
+
+# Experiment outputs
+results/
+logs/
+archive/
+slurm-*.out
+core
+core.*
+
+# External repository
+code/total-recall-qa/
+
+# Editors and OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
