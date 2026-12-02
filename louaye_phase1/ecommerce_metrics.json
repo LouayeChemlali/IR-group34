@@ -1,0 +1,17 @@
+{
+  "dataset": "ecommerce",
+  "split": "test",
+  "queries": 900,
+  "metrics_percent": {
+    "recall@3": 1.7953011309594793,
+    "recall@10": 4.483663129180122,
+    "recall@100": 21.076700986248056,
+    "recall@1000": 61.60783757710405
+  },
+  "paper_table4": [
+    1.8,
+    4.46,
+    21.09,
+    61.62
+  ]
+}
