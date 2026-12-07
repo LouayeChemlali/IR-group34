@@ -1,0 +1,39 @@
+Phase 1 of the experiment: Reproduction
+
+Retrieval:
+Dataset       R@3    R@10   R@100  R@1000
+Wiki1         3.20    9.91   39.01   72.13
+Ecommerce     1.80    4.48   21.08   61.61
+
+Answer generation:
+Dataset     System          EM    SM10   SM20   SM50   SM90
+Wiki1       Top-50 + Qwen    7.69  14.79  17.75  26.63  33.73
+Wiki1       Original ReAct  7.10  18.34  23.67  36.09  44.97
+Ecommerce   Top-50 + Qwen    2.11   3.44   6.33  14.22  28.78
+Ecommerce   Original ReAct  0.89   2.44   3.56   8.89  17.78
+
+Phase 2, own modification:
+
+Retrieve 10 candidates per search. Keep the highest-ranked passage,
+prefer unseen entities for the other two positions, and fill by rank
+if needed. Return 3 passages in rank order. Reset history per question.
+Same ReAct prompt and model, no extra query-rewriting call or gold labels.
+Max: 20 ReAct steps and 20 searches.
+
+Validation comparison:
+Dataset     System       Recall    EM    Redundancy  Mean searches
+Wiki1       Original      9.38     4.40     21.51         3.73
+Wiki1       Selection    12.42     5.49     11.11         3.42
+Ecommerce   Original      2.30     1.87      8.35         1.73
+Ecommerce   Selection     2.45     1.56      3.39         1.74
+
+Recall is entity recall. Redundancy measures passages already returned
+in earlier searches, averaged per question and then across questions.
+
+FINDING
+Wiki1: +3.04 percentage points recall and one more exact answer.
+Ecommerce: +0.14 points recall but one fewer exact answer.
+Both datasets show lower passage redundancy. Answer improvement is mixed.
+ppending t-test
+
+
