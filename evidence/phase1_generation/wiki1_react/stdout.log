@@ -1,0 +1,49 @@
+[W1203 21:16:56.565674035 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 180355072 bytes (free: 153223168, total: 11347623936).
+[W1203 21:16:56.655201768 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 1 while trying to allocate 180355072 bytes (free: 39976960, total: 11347623936).
+[W1203 21:20:54.294538042 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 236978176 bytes (free: 121765888, total: 11347623936).
+[W1203 21:20:54.377941119 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 1 while trying to allocate 236978176 bytes (free: 104988672, total: 11347623936).
+[W1203 22:24:19.737851954 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 325058560 bytes (free: 320995328, total: 11347623936).
+[W1203 22:24:19.865322504 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 1 while trying to allocate 325058560 bytes (free: 293732352, total: 11347623936).
+{
+  "num_queries": 169,
+  "metrics_percent": {
+    "EM": 7.100591715976331,
+    "SM10": 18.34319526627219,
+    "SM20": 23.668639053254438,
+    "SM50": 36.094674556213015,
+    "SM90": 44.97041420118343,
+    "entity_recall": 11.891231671730743,
+    "redundancy": 18.022184368338213
+  },
+  "mean_searches": 3.3550295857988166
+}
+Results: /vol/csedu-nobackup/course/I00041_informationretrieval/users/men/results/reviewed_20261203/wiki1_react_test
+
+
+###############################################################################
+Science Cluster
+Job 12630094 for user 'men'
+Finished at: Thu Dec  3 23:41:07 CET 2026
+
+Job details:
+============
+
+Name                : review-wiki1-react
+User                : men
+Partition           : csedu
+Nodes               : cn47
+Cores               : 2
+State               : COMPLETED
+Submit              : 2026-12-03T18:10:22
+Start               : 2026-12-03T21:05:44
+End                 : 2026-12-03T23:41:07
+Reserved walltime   : 12:00:00
+Used walltime       : 02:35:23
+Used CPU time       : 02:51:16 (efficiency: 55.11%)
+% User (Computation): 96.10%
+% System (I/O)      :  3.90%
+Mem reserved        : 30G
+Max Mem used        : 19.80G (cn47)
+Max Disk Write      : 0.00  (cn47)
+Max Disk Read       : 10.24K (cn47)
+

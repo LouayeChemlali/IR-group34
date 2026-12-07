@@ -1,0 +1,49 @@
+[W1207 12:06:26.398638511 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 205520896 bytes (free: 98697216, total: 11347623936).
+[W1207 12:06:26.505548105 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 1 while trying to allocate 205520896 bytes (free: 165806080, total: 11347623936).
+{
+  "num_queries": 321,
+  "metrics_percent": {
+    "EM": 1.557632398753894,
+    "SM10": 3.426791277258567,
+    "SM20": 4.361370716510903,
+    "SM50": 9.345794392523365,
+    "SM90": 18.38006230529595,
+    "entity_recall": 2.4490802739407225,
+    "redundancy": 3.385007170053897
+  },
+  "mean_searches": 1.7445482866043613,
+  "mean_reformulations": 0.0,
+  "mean_llm_calls": 3.722741433021807,
+  "mean_input_tokens": 8609.17445482866,
+  "mean_output_tokens": 429.65109034267914
+}
+Results: /vol/csedu-nobackup/course/I00041_informationretrieval/users/men/results/entity_selection_20261207/ecommerce_validation
+
+
+###############################################################################
+Science Cluster
+Job 12648100 for user 'men'
+Finished at: Mon Dec  7 14:36:38 CET 2026
+
+Job details:
+============
+
+Name                : selection-ecommerce-val
+User                : men
+Partition           : csedu
+Nodes               : cn47
+Cores               : 2
+State               : COMPLETED
+Submit              : 2026-12-07T11:58:14
+Start               : 2026-12-07T11:58:15
+End                 : 2026-12-07T14:36:38
+Reserved walltime   : 12:00:00
+Used walltime       : 02:38:23
+Used CPU time       : 02:44:52 (efficiency: 52.05%)
+% User (Computation): 96.61%
+% System (I/O)      :  3.39%
+Mem reserved        : 30G
+Max Mem used        : 12.28G (cn47)
+Max Disk Write      : 0.00  (cn47)
+Max Disk Read       : 10.24K (cn47)
+

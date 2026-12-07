@@ -1,0 +1,3 @@
+https://github.com/mahta-r/total-recall-qa
+Commit: efd4e8ab219afa03fefde62abcdb0964ea286ef9
+Minimal dependency snapshot; see the included LICENSE.

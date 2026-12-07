@@ -1,0 +1,20 @@
+Rewrite a redundant search query to find evidence for the same original question.
+
+Original question:
+{question}
+
+Redundant search query:
+{query}
+
+Earlier search queries:
+{queries}
+
+Titles already retrieved:
+{titles}
+
+Keep the entity types, required names and relations, location, dates, numeric conditions, exclusions, and AND/OR conditions from the original question.
+Do not invent facts, add new restrictions, remove required restrictions, or switch to a different question.
+Use a different wording or focus on a missing fact needed to answer the original question.
+Mandatory entity names may be repeated even if their titles were already retrieved.
+New documents are useful only if they provide evidence relevant to the original question.
+Return only one search query on one line, without quotes or explanation.

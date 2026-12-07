@@ -1,0 +1,52 @@
+[W1204 00:03:26.572658718 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 314572800 bytes (free: 293732352, total: 11347623936).
+[W1204 00:03:27.733050137 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 1 while trying to allocate 314572800 bytes (free: 300023808, total: 11347623936).
+{
+  "num_queries": 900,
+  "metrics_percent": {
+    "EM": 3.4444444444444446,
+    "SM10": 5.444444444444445,
+    "SM20": 9.88888888888889,
+    "SM50": 22.0,
+    "SM90": 49.111111111111114,
+    "entity_recall": 13.629950491930263,
+    "redundancy": 0.0
+  },
+  "mean_searches": 1.0,
+  "strict_metrics_percent": {
+    "EM": 2.111111111111111,
+    "SM10": 3.4444444444444446,
+    "SM20": 6.333333333333333,
+    "SM50": 14.222222222222221,
+    "SM90": 28.77777777777778
+  }
+}
+Results: /vol/csedu-nobackup/course/I00041_informationretrieval/users/men/results/reviewed_20261203/ecommerce_single_test
+
+
+###############################################################################
+Science Cluster
+Job 12630107 for user 'men'
+Finished at: Fri Dec  4 02:06:37 CET 2026
+
+Job details:
+============
+
+Name                : review-ecommerce-single
+User                : men
+Partition           : csedu
+Nodes               : cn47
+Cores               : 2
+State               : COMPLETED
+Submit              : 2026-12-03T18:10:37
+Start               : 2026-12-03T23:27:36
+End                 : 2026-12-04T02:06:37
+Reserved walltime   : 12:00:00
+Used walltime       : 02:39:01
+Used CPU time       : 02:50:38 (efficiency: 53.65%)
+% User (Computation): 96.72%
+% System (I/O)      :  3.28%
+Mem reserved        : 30G
+Max Mem used        : 11.98G (cn47)
+Max Disk Write      : 0.00  (cn47)
+Max Disk Read       : 10.24K (cn47)
+

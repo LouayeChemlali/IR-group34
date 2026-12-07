@@ -1,0 +1,54 @@
+[W1203 20:56:27.733852783 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 308281344 bytes (free: 92340224, total: 11347623936).
+[W1203 20:56:27.856552591 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 1 while trying to allocate 308281344 bytes (free: 98631680, total: 11347623936).
+[W1203 21:05:01.997043180 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 373293056 bytes (free: 329318400, total: 11347623936).
+[W1203 21:05:01.142046818 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 1 while trying to allocate 373293056 bytes (free: 335609856, total: 11347623936).
+{
+  "num_queries": 169,
+  "metrics_percent": {
+    "EM": 9.467455621301776,
+    "SM10": 20.118343195266274,
+    "SM20": 25.443786982248522,
+    "SM50": 42.603550295857985,
+    "SM90": 55.62130177514793,
+    "entity_recall": 26.545213540543106,
+    "redundancy": 0.0
+  },
+  "mean_searches": 1.0,
+  "strict_metrics_percent": {
+    "EM": 7.6923076923076925,
+    "SM10": 14.792899408284024,
+    "SM20": 17.75147928994083,
+    "SM50": 26.62721893491124,
+    "SM90": 33.72781065088758
+  }
+}
+Results: /vol/csedu-nobackup/course/I00041_informationretrieval/users/men/results/reviewed_20261203/wiki1_single_test
+
+
+###############################################################################
+Science Cluster
+Job 12630093 for user 'men'
+Finished at: Thu Dec  3 21:20:48 CET 2026
+
+Job details:
+============
+
+Name                : review-wiki1-single
+User                : men
+Partition           : csedu
+Nodes               : cn48
+Cores               : 2
+State               : COMPLETED
+Submit              : 2026-12-03T18:10:17
+Start               : 2026-12-03T20:39:51
+End                 : 2026-12-03T21:20:48
+Reserved walltime   : 12:00:00
+Used walltime       : 00:40:57
+Used CPU time       : 00:34:02 (efficiency: 41.56%)
+% User (Computation): 94.78%
+% System (I/O)      :  5.22%
+Mem reserved        : 30G
+Max Mem used        : 19.45G (cn48)
+Max Disk Write      : 0.00  (cn48)
+Max Disk Read       : 10.24K (cn48)
+

@@ -1,0 +1,36 @@
+{
+  "entity_recall@3": 1.7953011309594775,
+  "entity_recall@10": 4.483663129180126,
+  "entity_recall@100": 21.07670098624808,
+  "entity_recall@1000": 61.60783757710409
+}
+Results: /vol/csedu-nobackup/course/I00041_informationretrieval/users/men/results/baseline/ecommerce_test_12506241
+
+
+###############################################################################
+Science Cluster
+Job 12506241 for user 'men'
+Finished at: Wed Nov 18 21:44:44 CET 2026
+
+Job details:
+============
+
+Name                : ecommerce-baseline
+User                : men
+Partition           : csedu
+Nodes               : cn47
+Cores               : 2
+State               : COMPLETED
+Submit              : 2026-11-18T20:58:23
+Start               : 2026-11-18T21:22:38
+End                 : 2026-11-18T21:44:44
+Reserved walltime   : 02:00:00
+Used walltime       : 00:22:06
+Used CPU time       : 00:32:18 (efficiency: 73.08%)
+% User (Computation): 94.03%
+% System (I/O)      :  5.97%
+Mem reserved        : 30G
+Max Mem used        : 10.17G (cn47)
+Max Disk Write      : 0.00  (cn47)
+Max Disk Read       : 10.24K (cn47)
+

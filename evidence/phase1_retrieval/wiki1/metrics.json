@@ -1,0 +1,33 @@
+{
+  "dataset": "wiki1",
+  "split": "test",
+  "num_queries": 169,
+  "metrics_percent": {
+    "entity_recall@3": 3.2038079968947044,
+    "entity_recall@10": 9.9050938560798,
+    "entity_recall@100": 39.005771803024984,
+    "entity_recall@1000": 72.13464449648579
+  },
+  "parameters": {
+    "model": "/vol/csedu-nobackup/course/I00041_informationretrieval/users/men/models/contriever-msmarco",
+    "query_max_length": 64,
+    "batch_size": 32,
+    "top_k": 1000,
+    "precision": "float32",
+    "device": "cpu",
+    "seed": 42
+  },
+  "inputs": {
+    "queries": "/vol/csedu-nobackup/course/I00041_informationretrieval/users/men/code/total-recall-qa/dataset/TRQA/Wiki1/test/queries_wiki1_test.jsonl",
+    "qrels": "/vol/csedu-nobackup/course/I00041_informationretrieval/users/men/code/total-recall-qa/dataset/TRQA/Wiki1/test/trec_qrels_wiki1_test.txt",
+    "index": "/vol/csedu-nobackup/course/I00041_informationretrieval/users/men/indices/indices/wiki_partial/contriever_partial/contriever_Flat.index",
+    "corpus": "/vol/csedu-nobackup/course/I00041_informationretrieval/shared/trqa/data/shared/corpus_wikipedia_en-20251001_rewritten_partial.jsonl"
+  },
+  "packages": {
+    "torch": "2.14.1",
+    "transformers": "5.20.2",
+    "sentence-transformers": "6.2.0",
+    "numpy": "2.2.6",
+    "faiss-cpu": "1.15.1"
+  }
+}
