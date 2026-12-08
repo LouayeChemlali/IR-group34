@@ -1,0 +1,43 @@
+{
+  "dataset": "wiki1",
+  "method": "react",
+  "mode": "novelty",
+  "candidates": 10,
+  "threshold": 0.6666666666666666,
+  "max_searches": 20,
+  "output_dir": "/vol/csedu-nobackup/course/I00041_informationretrieval/users/men/results/entity_selection_20261207/wiki1_test",
+  "split": "test",
+  "limit": 0,
+  "steps": 20,
+  "top_k": 3,
+  "model": "/vol/csedu-nobackup/course/I00041_informationretrieval/shared/Qwen2.5-7B-Instruct",
+  "retriever": "contriever-msmarco",
+  "temperature": 0.7,
+  "top_p": 0.9,
+  "seed": 42,
+  "seed_per_question": "42 + question_index",
+  "dtype": "float16",
+  "query_max_length": 64,
+  "max_new_tokens": 1024,
+  "single_answer_extraction": "explicit_numeric_v2",
+  "selection_policy": "keep_rank1_prefer_unseen_entities",
+  "reformulation_enabled": false,
+  "index": "/vol/csedu-nobackup/course/I00041_informationretrieval/users/men/indices/indices/wiki_partial/contriever_partial/contriever_Flat.index",
+  "corpus": "/vol/csedu-nobackup/course/I00041_informationretrieval/shared/trqa/data/shared/corpus_wikipedia_en-20251001_rewritten_partial.jsonl",
+  "upstream_commit": "efd4e8ab219afa03fefde62abcdb0964ea286ef9",
+  "packages": {
+    "torch": "2.14.1",
+    "transformers": "5.20.2",
+    "sentence-transformers": "6.2.0",
+    "accelerate": "1.15.0",
+    "faiss-cpu": "1.15.1"
+  },
+  "source_sha256": {
+    "react.py": "8ea66fdc1f35ac4ae7216cd3fcc3208de896c26851ea6f6afe506845860201d6",
+    "retrieve.py": "fe33d704ca62a731fd19e89818d8be54b4db90a1d556cacf21d2aa0b5f6cb918",
+    "answer_utils.py": "d086ddbbb71d5571458056be5cae45d8c48db4cf177854666ccea2b3695b8ac4",
+    "react_prompt.txt": "6f868ec852c1f5b9da1201b30dc7c5cf0dc1c136b5db1706f035db9f7d400636",
+    "reformulation_prompt.txt": "568e1fb97a5e62371071d6e9dd272f442c913222804f825cc86ae37ccc3ff1c9",
+    "selection.py": "bf8f7694fb6c59ad3188669ac4fd9df8023854aa1b9eeeefed19f47e640566ba"
+  }
+}

@@ -1,0 +1,60 @@
+[W1208 07:16:41.260179314 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 171966464 bytes (free: 25296896, total: 11347623936).
+[W1208 07:16:41.358505680 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 1 while trying to allocate 171966464 bytes (free: 92405760, total: 11347623936).
+[W1208 07:20:00.778898688 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 218103808 bytes (free: 172097536, total: 11347623936).
+[W1208 07:20:00.876434469 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 1 while trying to allocate 218103808 bytes (free: 2228224, total: 11347623936).
+[W1208 08:43:52.299486550 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 285212672 bytes (free: 84017152, total: 11347623936).
+[W1208 08:43:52.405644642 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 1 while trying to allocate 285212672 bytes (free: 86114304, total: 11347623936).
+[W1208 08:50:27.175642680 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 299892736 bytes (free: 235012096, total: 11347623936).
+[W1208 08:50:39.257080048 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 1 while trying to allocate 316669952 bytes (free: 224526336, total: 11347623936).
+[W1208 08:50:50.556128278 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 327155712 bytes (free: 270663680, total: 11347623936).
+[W1208 08:51:02.426401372 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 1 while trying to allocate 339738624 bytes (free: 318898176, total: 11347623936).
+[W1208 08:51:15.747275623 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 356515840 bytes (free: 90308608, total: 11347623936).
+[W1208 08:51:28.891192485 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 1 while trying to allocate 371195904 bytes (free: 98697216, total: 11347623936).
+[W1208 08:51:40.973610215 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 390070272 bytes (free: 365035520, total: 11347623936).
+{
+  "num_queries": 169,
+  "metrics_percent": {
+    "EM": 3.5502958579881656,
+    "SM10": 10.059171597633137,
+    "SM20": 14.792899408284024,
+    "SM50": 27.810650887573964,
+    "SM90": 41.42011834319526,
+    "entity_recall": 13.464887351374209,
+    "redundancy": 8.382343777080614
+  },
+  "mean_searches": 3.0,
+  "mean_reformulations": 0.0,
+  "mean_llm_calls": 5.159763313609467,
+  "mean_input_tokens": 13777.325443786982,
+  "mean_output_tokens": 701.2840236686391
+}
+Results: /vol/csedu-nobackup/course/I00041_informationretrieval/users/men/results/entity_selection_20261207/wiki1_test
+
+
+###############################################################################
+Science Cluster
+Job 12651600 for user 'men'
+Finished at: Tue Dec  8 09:43:19 CET 2026
+
+Job details:
+============
+
+Name                : selection-wiki1-test
+User                : men
+Partition           : csedu
+Nodes               : cn47
+Cores               : 2
+State               : COMPLETED
+Submit              : 2026-12-07T18:07:42
+Start               : 2026-12-08T06:56:34
+End                 : 2026-12-08T09:43:18
+Reserved walltime   : 12:00:00
+Used walltime       : 02:46:44
+Used CPU time       : 02:49:53 (efficiency: 50.94%)
+% User (Computation): 94.46%
+% System (I/O)      :  5.54%
+Mem reserved        : 30G
+Max Mem used        : 23.58G (cn47)
+Max Disk Write      : 0.00  (cn47)
+Max Disk Read       : 10.24K (cn47)
+

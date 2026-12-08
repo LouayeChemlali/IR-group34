@@ -1,0 +1,38 @@
+PHASE 2 - FINAL TEST RESULTS AND PAIRED T-TESTS
+
+Only the entity-aware selection modification is evaluated here.
+Validation results remain in ../phase2_validation/.
+All statistics in this folder use complete test sets.
+
+wiki1_selection/     169 questions; job 12651600; COMPLETED; exit 0.
+ecommerce_selection/ 900 questions; job 12651601; COMPLETED; exit 0.
+Each folder contains the original metrics.json, config.json,
+predictions.jsonl and unedited Slurm stdout.log downloaded from men.
+Raw logs retain GPU allocation warnings; both jobs completed successfully.
+
+Original ReAct test controls, including full predictions and raw logs:
+../phase1_generation/wiki1_react/     job 12630094
+../phase1_generation/ecommerce_react/ job 12630109
+
+comparison_test.json                Server report for the primary recall test.
+comparison_recall_redundancy.json    Server report including redundancy tests.
+analyze.py                          Recompute both tests from the exported predictions.
+analysis.log                        Output of the local reproducibility check.
+
+From the repository root:
+python evidence/phase2_test/analyze.py
+Requires numpy and scipy, included in the project's requirements.lock.
+
+Two-sided paired t-tests compare scores for matching question IDs.
+Bonferroni adjustment covers two datasets separately within each metric:
+adjusted p = min(1, 2 * raw p), compared with 0.05.
+Recall is the primary outcome. Redundancy was added after inspecting results
+and is an exploratory secondary analysis. These p-values do not represent
+an adjustment across every reported metric.
+EM, Soft Match and mean searches are descriptive; no tests are reported for them.
+
+Cluster source root:
+/vol/csedu-nobackup/course/I00041_informationretrieval/users/men
+Selection runs: results/entity_selection_20261207/{wiki1,ecommerce}_test/
+Control runs: results/reviewed_20261203/{wiki1,ecommerce}_react_test/
+Raw selection logs: logs/selection_{wiki1,ecommerce}_test_{12651600,12651601}.log

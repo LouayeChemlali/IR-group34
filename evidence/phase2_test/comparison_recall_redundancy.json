@@ -1,0 +1,116 @@
+{
+  "variant": "selection",
+  "primary_metric": "entity_recall",
+  "test": "paired_t_test_two_sided",
+  "family_alpha": 0.05,
+  "number_of_dataset_comparisons": 2,
+  "datasets": {
+    "wiki1": {
+      "status": "complete",
+      "num_queries": 169,
+      "recall_test": {
+        "mean_change_percentage_points": 1.5736556796434649,
+        "t_statistic": 0.9751730536726391,
+        "p_value": 0.33087648465343067,
+        "p_value_adjusted_for_two_datasets": 0.6617529693068613,
+        "conclusion": "no_clear_evidence"
+      },
+      "metrics_percent": {
+        "entity_recall": {
+          "original": 11.891231671730734,
+          "modified": 13.4648873513742
+        },
+        "EM": {
+          "original": 7.100591715976331,
+          "modified": 3.5502958579881656
+        },
+        "SM10": {
+          "original": 18.34319526627219,
+          "modified": 10.059171597633137
+        },
+        "SM20": {
+          "original": 23.668639053254438,
+          "modified": 14.792899408284024
+        },
+        "SM50": {
+          "original": 36.094674556213015,
+          "modified": 27.810650887573964
+        },
+        "SM90": {
+          "original": 44.97041420118343,
+          "modified": 41.42011834319526
+        },
+        "redundancy": {
+          "original": 18.02218436833821,
+          "modified": 8.382343777080616
+        }
+      },
+      "mean_searches": {
+        "original": 3.3550295857988166,
+        "modified": 3.0
+      },
+      "redundancy_test": {
+        "mean_change_percentage_points": -9.639840591257594,
+        "t_statistic": -7.3042616927954525,
+        "p_value": 1.0686342559415657e-11,
+        "p_value_adjusted_for_two_datasets": 2.1372685118831315e-11,
+        "significant_reduction": true
+      }
+    },
+    "ecommerce": {
+      "status": "complete",
+      "num_queries": 900,
+      "recall_test": {
+        "mean_change_percentage_points": 0.31420083189159315,
+        "t_statistic": 4.450700399746483,
+        "p_value": 9.633364055808063e-06,
+        "p_value_adjusted_for_two_datasets": 1.9266728111616126e-05,
+        "conclusion": "improvement_supported"
+      },
+      "metrics_percent": {
+        "entity_recall": {
+          "original": 2.647111030633879,
+          "modified": 2.961311862525471
+        },
+        "EM": {
+          "original": 0.8888888888888888,
+          "modified": 1.1111111111111112
+        },
+        "SM10": {
+          "original": 2.4444444444444446,
+          "modified": 2.7777777777777777
+        },
+        "SM20": {
+          "original": 3.5555555555555554,
+          "modified": 3.6666666666666665
+        },
+        "SM50": {
+          "original": 8.88888888888889,
+          "modified": 8.777777777777779
+        },
+        "SM90": {
+          "original": 17.77777777777778,
+          "modified": 17.77777777777778
+        },
+        "redundancy": {
+          "original": 9.509744268077606,
+          "modified": 3.6317166372721923
+        }
+      },
+      "mean_searches": {
+        "original": 1.7444444444444445,
+        "modified": 1.7144444444444444
+      },
+      "redundancy_test": {
+        "mean_change_percentage_points": -5.878027630805409,
+        "t_statistic": -14.214272207853972,
+        "p_value": 1.6387272261326916e-41,
+        "p_value_adjusted_for_two_datasets": 3.277454452265383e-41,
+        "significant_reduction": true
+      }
+    }
+  },
+  "secondary_metric": "redundancy",
+  "adjustment": "Bonferroni over two datasets separately within each metric",
+  "secondary_analysis": "Added after inspecting results; interpreted as exploratory"
+}

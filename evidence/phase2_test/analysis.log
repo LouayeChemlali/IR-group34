@@ -1,0 +1,10 @@
+Paired two-sided t-tests on complete test sets
+Bonferroni correction across two datasets within each metric
+Recall: primary; redundancy: exploratory secondary analysis
+Significance: adjusted p < 0.05
+
+Dataset      Metric            N  Original %  Selection %   Delta pp         Raw p    Adjusted p
+wiki1        entity_recall   169     11.8912      13.4649     1.5737      0.330876      0.661753
+wiki1        redundancy      169     18.0222       8.3823    -9.6398   1.06863e-11   2.13727e-11
+ecommerce    entity_recall   900      2.6471       2.9613     0.3142   9.63336e-06   1.92667e-05
+ecommerce    redundancy      900      9.5097       3.6317    -5.8780   1.63873e-41   3.27745e-41

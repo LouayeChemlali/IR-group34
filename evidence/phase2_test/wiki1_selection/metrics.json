@@ -1,0 +1,17 @@
+{
+  "num_queries": 169,
+  "metrics_percent": {
+    "EM": 3.5502958579881656,
+    "SM10": 10.059171597633137,
+    "SM20": 14.792899408284024,
+    "SM50": 27.810650887573964,
+    "SM90": 41.42011834319526,
+    "entity_recall": 13.464887351374209,
+    "redundancy": 8.382343777080614
+  },
+  "mean_searches": 3.0,
+  "mean_reformulations": 0.0,
+  "mean_llm_calls": 5.159763313609467,
+  "mean_input_tokens": 13777.325443786982,
+  "mean_output_tokens": 701.2840236686391
+}
