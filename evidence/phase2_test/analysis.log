@@ -1,53 +1,43 @@
-Paired two-sided t-tests on complete test sets
-Bonferroni correction across two datasets within each metric
-Recall: primary; redundancy: exploratory secondary analysis
-Significance: adjusted p < 0.05
+wiki1 (169 questions)
+metric original% selection% delta_pp p adjusted_p
+entity_recall 11.8912 13.4649 1.5737 0.330876 0.661753
+redundancy 18.0222 8.3823 -9.6398 1.06863e-11 2.13727e-11
 
-Dataset      Metric            N  Original %  Selection %   Delta pp         Raw p    Adjusted p
-wiki1        entity_recall   169     11.8912      13.4649     1.5737      0.330876      0.661753
-wiki1        redundancy      169     18.0222       8.3823    -9.6398   1.06863e-11   2.13727e-11
+metric original selection wins losses ties p adjusted_p
+em 12 6 1 7 161 0.0703125 0.703125
+sm10 31 17 1 15 153 0.000518799 0.00518799
+sm20 40 25 4 19 146 0.00259948 0.0259948
+sm50 61 47 12 26 131 0.0335524 0.335524
+sm90 76 70 16 22 131 0.417692 1
 
-Exploratory two-sided exact sign tests, Bonferroni across 10 comparisons
-Wins and losses refer to selection compared with original ReAct.
-Metric   Original Selection   Wins Losses   Ties        Raw p   Adjusted p
-EM             12         6      1      7    161    0.0703125     0.703125
-SM10           31        17      1     15    153  0.000518799   0.00518799
-SM20           40        25      4     19    146   0.00259948    0.0259948
-SM50           61        47     12     26    131    0.0335524     0.335524
-SM90           76        70     16     22    131     0.417692            1
+system searches per_question entities_per_question mean_rank repeated_entities
+original 567 3.36 5.52 2.00 307/567 (54.1%)
+selection 507 3.00 7.44 2.95 31/507 (6.1%)
+changed searches 326/507 (64.3%)
+changed questions 141/169
+same answer without replacements 28/28
+no search in either run 0/169
+validation sm90 original 29.67%
+validation sm90 selection 39.56%
 
-wiki1 test: search behaviour
-Original: 567 searches, 3.36 per question, 5.52 unique entities per question, mean rank 2.00
-  Searches with repeated entities: 307/567 (54.1%)
-Selection: 507 searches, 3.00 per question, 7.44 unique entities per question, mean rank 2.95
-  Searches with repeated entities: 31/507 (6.1%)
-Selection searches replacing at least one top-three passage: 326/507 (64.3%)
-Questions with replacements: 141/169
-Identical answers among questions without replacements: 28/28
-No search in either run: 0/169
-Validation SM90 (original): 29.67%
-Validation SM90 (selection): 39.56%
+ecommerce (900 questions)
+metric original% selection% delta_pp p adjusted_p
+entity_recall 2.6471 2.9613 0.3142 9.63336e-06 1.92667e-05
+redundancy 9.5097 3.6317 -5.8780 1.63873e-41 3.27745e-41
 
-ecommerce    entity_recall   900      2.6471       2.9613     0.3142   9.63336e-06   1.92667e-05
-ecommerce    redundancy      900      9.5097       3.6317    -5.8780   1.63873e-41   3.27745e-41
+metric original selection wins losses ties p adjusted_p
+em 8 10 5 3 892 0.726562 1
+sm10 22 25 10 7 883 0.629059 1
+sm20 32 33 10 9 881 1 1
+sm50 80 79 14 15 871 1 1
+sm90 160 160 22 22 856 1 1
 
-Exploratory two-sided exact sign tests, Bonferroni across 10 comparisons
-Wins and losses refer to selection compared with original ReAct.
-Metric   Original Selection   Wins Losses   Ties        Raw p   Adjusted p
-EM              8        10      5      3    892     0.726562            1
-SM10           22        25     10      7    883     0.629059            1
-SM20           32        33     10      9    881            1            1
-SM50           80        79     14     15    871            1            1
-SM90          160       160     22     22    856            1            1
-
-ecommerce test: search behaviour
-Original: 1570 searches, 1.74 per question, 4.24 unique entities per question, mean rank 2.00
-  Searches with repeated entities: 59/1570 (3.8%)
-Selection: 1543 searches, 1.71 per question, 4.80 unique entities per question, mean rank 2.30
-  Searches with repeated entities: 0/1543 (0.0%)
-Selection searches replacing at least one top-three passage: 377/1543 (24.4%)
-Questions with replacements: 264/900
-Identical answers among questions without replacements: 636/636
-No search in either run: 129/900
-Validation SM90 (original): 14.95%
-Validation SM90 (selection): 18.38%
+system searches per_question entities_per_question mean_rank repeated_entities
+original 1570 1.74 4.24 2.00 59/1570 (3.8%)
+selection 1543 1.71 4.80 2.30 0/1543 (0.0%)
+changed searches 377/1543 (24.4%)
+changed questions 264/900
+same answer without replacements 636/636
+no search in either run 129/900
+validation sm90 original 14.95%
+validation sm90 selection 18.38%
