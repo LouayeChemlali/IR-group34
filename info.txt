@@ -60,7 +60,10 @@ Ecommerce   Redundancy   1.63873e-41    3.27745e-41    Yes, reduction
 Bonferroni correction across two datasets within each metric.
 Significance threshold: adjusted p < 0.05.
 Recall is primary. Redundancy is an exploratory secondary analysis
-added after inspecting results. EM and Soft Match are descriptive.
+added after inspecting results. Exploratory exact sign tests for EM and Soft Match
+exclude ties and use Bonferroni correction across ten comparisons.
+Wiki1 SM10 and SM20 decreased significantly (adjusted p = 0.0052 and 0.0260).
+See evidence/phase2_test/analysis.log for all tests and search statistics.
 
 FINAL FINDING
 Redundancy decreases significantly on both datasets.

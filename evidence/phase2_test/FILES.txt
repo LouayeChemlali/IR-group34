@@ -2,7 +2,7 @@ PHASE 2 - FINAL TEST RESULTS AND PAIRED T-TESTS
 
 Only the entity-aware selection modification is evaluated here.
 Validation results remain in ../phase2_validation/.
-All statistics in this folder use complete test sets.
+All tests use complete test sets. Validation SM90 is shown for context.
 
 wiki1_selection/     169 questions; job 12651600; COMPLETED; exit 0.
 ecommerce_selection/ 900 questions; job 12651601; COMPLETED; exit 0.
@@ -16,7 +16,7 @@ Original ReAct test controls, including full predictions and raw logs:
 
 comparison_test.json                Server report for the primary recall test.
 comparison_recall_redundancy.json    Server report including redundancy tests.
-analyze.py                          Recompute both tests from the exported predictions.
+analyze.py                          Recompute tests and search statistics from predictions.
 analysis.log                        Output of the local reproducibility check.
 
 From the repository root:
@@ -29,7 +29,10 @@ adjusted p = min(1, 2 * raw p), compared with 0.05.
 Recall is the primary outcome. Redundancy was added after inspecting results
 and is an exploratory secondary analysis. These p-values do not represent
 an adjustment across every reported metric.
-EM, Soft Match and mean searches are descriptive; no tests are reported for them.
+Exploratory two-sided exact sign tests exclude tied outcomes for EM and Soft Match.
+Bonferroni correction covers all ten answer comparisons (five metrics per dataset).
+Mean searches are descriptive. A replacement means a selected passage ranked
+below the top three for that same query in the selection run.
 
 Cluster source root:
 /vol/csedu-nobackup/course/I00041_informationretrieval/users/men
