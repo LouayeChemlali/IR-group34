@@ -1,4 +1,3 @@
-import argparse
 import json
 from pathlib import Path
 
@@ -6,7 +5,7 @@ import numpy as np
 from scipy.stats import ttest_rel
 
 PROJECT = Path(__file__).resolve().parents[2]
-RESULTS = PROJECT / "results/reviewed_20261203"
+EVIDENCE = PROJECT / "evidence"
 METRICS = ["entity_recall", "EM", "SM10", "SM20", "SM50", "SM90", "redundancy"]
 
 
@@ -33,26 +32,22 @@ def compare_recall(original, modified):
 
 
 def main():
-    parser = argparse.ArgumentParser()
-    parser.add_argument("--variant", choices=["reformulation", "selection"], default="reformulation")
-    args = parser.parse_args()
-    candidate_root = PROJECT / "results/entity_selection_20261207" if args.variant == "selection" else RESULTS
     report = {
-        "variant": args.variant,
+        "variant": "modified",
         "primary_metric": "entity_recall",
         "test": "paired_t_test_two_sided", "family_alpha": 0.05,
         "number_of_dataset_comparisons": 2, "datasets": {},
     }
     for dataset in ["wiki1", "ecommerce"]:
-        old_folder = RESULTS / f"{dataset}_react_test"
-        new_folder = candidate_root / (f"{dataset}_test" if args.variant == "selection" else f"{dataset}_modified_test")
+        old_folder = EVIDENCE / "phase1_generation" / f"{dataset}_react"
+        new_folder = EVIDENCE / "phase2_test" / f"{dataset}_selection"
         original_path = old_folder / "predictions.jsonl"
         modified_path = new_folder / "predictions.jsonl"
         if not modified_path.exists():
             report["datasets"][dataset] = {"status": "pending"}
             continue
-        old_rows = [json.loads(line) for line in original_path.open()]
-        new_rows = [json.loads(line) for line in modified_path.open()]
+        old_rows = [json.loads(line) for line in original_path.open(encoding="utf-8")]
+        new_rows = [json.loads(line) for line in modified_path.open(encoding="utf-8")]
         old = {row["query_id"]: row for row in old_rows}
         new = {row["query_id"]: row for row in new_rows}
         if old.keys() != new.keys() or len(old_rows) != len(old) or len(new_rows) != len(new):
@@ -69,12 +64,10 @@ def main():
             assert old_config[key] == new_config[key], f"Different setting: {key}"
         assert old_config["source_sha256"]["react_prompt.txt"] == new_config["source_sha256"]["react_prompt.txt"]
         assert new_config["max_searches"] == 20
-        if args.variant == "selection":
-            assert new_config["mode"] == "novelty" and new_config["candidates"] == 10
-            assert new_config["selection_policy"] == "keep_rank1_prefer_unseen_entities"
-            assert not new_config["reformulation_enabled"]
-        else:
-            assert new_config["mode"] == "modified" and new_config["threshold"] == 2/3
+        assert new_config["mode"] in ("modified", "novelty")
+        assert new_config["candidates"] == 10
+        assert new_config["selection_policy"] == "keep_rank1_prefer_unseen_entities"
+        assert not new_config.get("reformulation_enabled", False)
         ids = sorted(old)
         original = np.array([old[qid]["scores"]["entity_recall"] for qid in ids])
         modified = np.array([new[qid]["scores"]["entity_recall"] for qid in ids])
@@ -91,9 +84,6 @@ def main():
             "modified": sum(row["searches"] for row in new_rows) / len(ids),
         }
         report["datasets"][dataset] = result
-    destination = (candidate_root / ("comparison_test.json" if args.variant == "selection" else "phase2_comparison.json")).resolve()
-    destination.relative_to(PROJECT.resolve())
-    destination.write_text(json.dumps(report, indent=2, allow_nan=False) + "\n")
     print(json.dumps(report, indent=2, allow_nan=False))
 
 

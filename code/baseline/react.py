@@ -14,7 +14,6 @@ import torch
 from transformers import AutoModelForCausalLM, AutoTokenizer
 
 from retrieve import PROJECT, DATA, REFERENCE, entity_id, load_encoder
-from answer_utils import extract_answer
 
 UPSTREAM = PROJECT / "code/total-recall-qa"
 sys.path.insert(0, str(UPSTREAM))
@@ -70,10 +69,8 @@ def run_single(question, model, tokenizer, retrieve):
     prompt = f"<information>{format_documents(docs)}</information>\n\nQuestion: {question}"
     text = generate(prompt, model, tokenizer, system_prompt=SYSTEM_PROMPT_SINGLE_RETRIEVAL)
     match = re.search(r"<answer>(.*?)</answer>", text, re.DOTALL)
-    strict_answer = match.group(1).strip() if match else ""
-    answer, method = extract_answer(text)
-    trace = [{"query": question, "docs": docs, "output": text,
-              "strict_answer": strict_answer, "answer_extraction": method}]
+    answer = match.group(1).strip() if match else ""
+    trace = [{"query": question, "docs": docs, "output": text}]
     return answer, trace, bool(answer)
 
 
@@ -82,11 +79,6 @@ def save_metrics(rows, output):
                for name in rows[0]["scores"]}
     summary = {"num_queries": len(rows), "metrics_percent": metrics,
                "mean_searches": sum(row["searches"] for row in rows) / len(rows)}
-    if any("strict_scores" in row for row in rows):
-        summary["strict_metrics_percent"] = {
-            name: 100 * sum(row.get("strict_scores", row["scores"])[name] for row in rows) / len(rows)
-            for name in ["EM", "SM10", "SM20", "SM50", "SM90"]
-        }
     temporary = output / "metrics.json.tmp"
     temporary.write_text(json.dumps(summary, indent=2) + "\n")
     temporary.replace(output / "metrics.json")
@@ -221,15 +213,13 @@ def main():
         **{key: str(value) if isinstance(value, Path) else value for key, value in vars(args).items()}, "model": str(model_path), "retriever": "contriever-msmarco",
         "temperature": 0.7, "top_p": 0.9, "seed": 42, "seed_per_question": "42 + question_index", "dtype": "float16",
         "query_max_length": 64, "max_new_tokens": 1024,
-        "single_answer_extraction": "explicit_numeric_v2",
+        "single_answer_extraction": "strict_tag",
         "index": str(index_path), "corpus": str(corpus_path),
         "upstream_commit": "efd4e8ab219afa03fefde62abcdb0964ea286ef9",
         "packages": {name: importlib.metadata.version(name) for name in
                      ["torch", "transformers", "sentence-transformers", "accelerate", "faiss-cpu"]},
     }
-    owned_files = ["react.py", "retrieve.py", "answer_utils.py", "react_prompt.txt"]
-    if "modified" in Path(__file__).parent.name:
-        owned_files.append("reformulation_prompt.txt")
+    owned_files = ["react.py", "retrieve.py", "react_prompt.txt"]
     config["source_sha256"] = {
         name: hashlib.sha256(Path(__file__).with_name(name).read_bytes()).hexdigest()
         for name in owned_files
@@ -277,10 +267,6 @@ def main():
                 "unique_entities": len({entity_id(pid) for pid in seen}),
                 "scores": scores, "trace": trace,
             }
-            if args.method == "single":
-                row["strict_answer"] = trace[0]["strict_answer"]
-                row["strict_scores"] = score_answer(row["strict_answer"], gold_answer)
-                row["answer_extraction"] = trace[0]["answer_extraction"]
             rows.append(row)
             predictions.write(json.dumps(row) + "\n")
             predictions.flush()

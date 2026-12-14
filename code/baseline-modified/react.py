@@ -14,7 +14,6 @@ import torch
 from transformers import AutoModelForCausalLM, AutoTokenizer
 
 from retrieve import PROJECT, DATA, REFERENCE, entity_id, load_encoder
-from answer_utils import extract_answer
 from selection import select_passages
 
 GENERATION_STATS = {"llm_calls": 0, "input_tokens": 0, "output_tokens": 0}
@@ -37,17 +36,16 @@ def search(query, encoder, index, corpus, offsets, top_k):
     return docs
 
 
-
 def make_retriever(encoder, index, corpus, offsets, top_k, mode, candidate_k):
     seen_entities = set()
     searches = []
 
     def retrieve(query):
-        count = max(top_k, candidate_k) if mode == "novelty" else top_k
+        count = max(top_k, candidate_k) if mode == "modified" else top_k
         candidates = search(query, encoder, index, corpus, offsets, count)
-        docs = select_passages(candidates, seen_entities, top_k) if mode == "novelty" else candidates
+        docs = select_passages(candidates, seen_entities, top_k) if mode == "modified" else candidates
         seen_entities.update(entity_id(str(doc["id"])) for doc in docs)
-        if mode == "novelty":
+        if mode == "modified":
             searches.append({
                 "query": query, "candidate_ids": [str(doc["id"]) for doc in candidates],
                 "selected_ids": [str(doc["id"]) for doc in docs],
@@ -100,10 +98,8 @@ def run_single(question, model, tokenizer, retrieve):
     prompt = f"<information>{format_documents(docs)}</information>\n\nQuestion: {question}"
     text = generate(prompt, model, tokenizer, system_prompt=SYSTEM_PROMPT_SINGLE_RETRIEVAL)
     match = re.search(r"<answer>(.*?)</answer>", text, re.DOTALL)
-    strict_answer = match.group(1).strip() if match else ""
-    answer, method = extract_answer(text)
-    trace = [{"query": question, "docs": docs, "output": text,
-              "strict_answer": strict_answer, "answer_extraction": method}]
+    answer = match.group(1).strip() if match else ""
+    trace = [{"query": question, "docs": docs, "output": text}]
     return answer, trace, bool(answer)
 
 
@@ -112,13 +108,8 @@ def save_metrics(rows, output):
                for name in rows[0]["scores"]}
     summary = {"num_queries": len(rows), "metrics_percent": metrics,
                "mean_searches": sum(row["searches"] for row in rows) / len(rows)}
-    for name in ["reformulations", "llm_calls", "input_tokens", "output_tokens"]:
+    for name in ["llm_calls", "input_tokens", "output_tokens"]:
         summary[f"mean_{name}"] = sum(row[name] for row in rows) / len(rows)
-    if any("strict_scores" in row for row in rows):
-        summary["strict_metrics_percent"] = {
-            name: 100 * sum(row.get("strict_scores", row["scores"])[name] for row in rows) / len(rows)
-            for name in ["EM", "SM10", "SM20", "SM50", "SM90"]
-        }
     temporary = output / "metrics.json.tmp"
     temporary.write_text(json.dumps(summary, indent=2) + "\n")
     temporary.replace(output / "metrics.json")
@@ -126,11 +117,10 @@ def save_metrics(rows, output):
 
 
 def run_agent(question, prompt, model, tokenizer, retrieve, max_steps,
-              threshold=2/3, max_searches=20, reformulate=True):
+              max_searches=20):
     history = prompt + f"Question: {question}\n"
     trace, page, lookup, keyword = [], "", [], None
     lookup_position = 0
-    seen, queries, titles = set(), [], []
     search_count = 0
     answer = ""
     finished = False
@@ -156,44 +146,8 @@ def run_agent(question, prompt, model, tokenizer, retrieve, max_steps,
                     break
                 docs = retrieve(value)
                 search_count += 1
-                ids = {str(doc["id"]) for doc in docs}
-                overlap = len(ids & seen) / len(ids)
-                seen.update(ids)
-                queries.append(value)
-                titles.extend(doc.get("title", doc["contents"].split("\n")[0]) for doc in docs)
                 observation = format_documents(docs)
-                entry.update({"query": value, "docs": docs, "overlap": overlap,
-                              "reformulated": False})
-                if reformulate and search_count > 1 and overlap >= threshold and search_count < max_searches:
-                    entry["observation"] = observation
-                    trace.append(entry)
-                    template = Path(__file__).with_name("reformulation_prompt.txt").read_text()
-                    rewrite_prompt = template.format(
-                        question=question, query=value,
-                        queries="\n".join(queries[:-1]), titles="\n".join(dict.fromkeys(titles)),
-                    )
-                    proposed_query = generate(rewrite_prompt, model, tokenizer, ["\n\n"], 128)
-                    lines = [line.strip() for line in proposed_query.splitlines() if line.strip()]
-                    new_query = lines[0].strip('"\x60 ') if lines else ""
-                    if not new_query or new_query.casefold() in {query.casefold() for query in queries}:
-                        trace.pop()
-                        entry["reformulation_skipped"] = "empty_or_repeated_query"
-                        entry["proposed_query"] = proposed_query
-                    else:
-                        docs = retrieve(new_query)
-                        search_count += 1
-                        ids = {str(doc["id"]) for doc in docs}
-                        new_overlap = len(ids & seen) / len(ids)
-                        seen.update(ids)
-                        queries.append(new_query)
-                        titles.extend(doc.get("title", doc["contents"].split("\n")[0]) for doc in docs)
-                        new_observation = format_documents(docs)
-                        observation += f"\nReformulated search: {new_query}\n{new_observation}"
-                        entry = {"step": step, "action": f"Search[{new_query}]",
-                                 "query": new_query, "docs": docs, "overlap": new_overlap,
-                                 "reformulated": True, "parent_query": value,
-                                 "trigger_overlap": overlap, "reformulation_prompt": rewrite_prompt,
-                                 "proposed_query": proposed_query}
+                entry.update({"query": value, "docs": docs})
                 page = "".join(doc["contents"] if "title" in doc else
                                "\n".join(doc["contents"].split("\n")[1:]) for doc in docs)
                 keyword = None
@@ -232,9 +186,8 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("dataset", choices=["wiki1", "ecommerce"])
     parser.add_argument("--method", choices=["single", "react"], default="react")
-    parser.add_argument("--mode", choices=["original", "modified", "novelty"], default="modified")
+    parser.add_argument("--mode", choices=["original", "modified"], default="modified")
     parser.add_argument("--candidates", type=int, default=10)
-    parser.add_argument("--threshold", type=float, default=2/3)
     parser.add_argument("--max-searches", type=int, default=20)
     parser.add_argument("--output-dir", type=Path)
     parser.add_argument("--split", default="validation", choices=["validation", "test"])
@@ -242,10 +195,12 @@ def main():
     parser.add_argument("--steps", type=int, default=20)
     parser.add_argument("--top-k", type=int)
     args = parser.parse_args()
+    if args.method == "single":
+        args.mode = "original"
     args.top_k = args.top_k or (50 if args.method == "single" else 3)
 
     run_id = os.environ.get("SLURM_JOB_ID", datetime.now().strftime("%Y%m%d_%H%M%S"))
-    output = args.output_dir or PROJECT / f"results/modified/{args.mode}" / f"{args.dataset}_{args.split}_{run_id}"
+    output = args.output_dir or PROJECT / f"results/{args.mode}" / f"{args.dataset}_{args.split}_{run_id}"
     output = output.resolve()
     output.relative_to(PROJECT.resolve())
     output.mkdir(parents=True, exist_ok=True)
@@ -297,17 +252,14 @@ def main():
         **{key: str(value) if isinstance(value, Path) else value for key, value in vars(args).items()}, "model": str(model_path), "retriever": "contriever-msmarco",
         "temperature": 0.7, "top_p": 0.9, "seed": 42, "seed_per_question": "42 + question_index", "dtype": "float16",
         "query_max_length": 64, "max_new_tokens": 1024,
-        "single_answer_extraction": "explicit_numeric_v2",
-        "selection_policy": "keep_rank1_prefer_unseen_entities" if args.mode == "novelty" else "top_k",
-        "reformulation_enabled": args.mode == "modified",
+        "single_answer_extraction": "strict_tag",
+        "selection_policy": "keep_rank1_prefer_unseen_entities" if args.mode == "modified" else "top_k",
         "index": str(index_path), "corpus": str(corpus_path),
         "upstream_commit": "efd4e8ab219afa03fefde62abcdb0964ea286ef9",
         "packages": {name: importlib.metadata.version(name) for name in
                      ["torch", "transformers", "sentence-transformers", "accelerate", "faiss-cpu"]},
     }
-    owned_files = ["react.py", "retrieve.py", "answer_utils.py", "react_prompt.txt"]
-    if "modified" in Path(__file__).parent.name:
-        owned_files.extend(["reformulation_prompt.txt", "selection.py"])
+    owned_files = ["react.py", "retrieve.py", "react_prompt.txt", "selection.py"]
     config["source_sha256"] = {
         name: hashlib.sha256(Path(__file__).with_name(name).read_bytes()).hexdigest()
         for name in owned_files
@@ -334,7 +286,7 @@ def main():
             else:
                 answer, trace, finished = run_agent(
                     question["question"], prompt, model, tokenizer, retrieve, args.steps,
-                    args.threshold, args.max_searches, args.mode == "modified",
+                    args.max_searches,
                 )
             gold_answer = question["answer"]
             if isinstance(gold_answer, dict):
@@ -356,17 +308,12 @@ def main():
                 "query_id": question["id"], "question": question["question"],
                 "gold_answer": gold_answer, "answer": answer, "finished": finished,
                 "searches": len(recalls), "unique_passages": len(seen),
-                "reformulations": sum(entry.get("reformulated", False) for entry in trace),
                 **GENERATION_STATS,
                 "unique_entities": len({entity_id(pid) for pid in seen}),
                 "scores": scores, "trace": trace,
             }
-            if args.mode == "novelty":
+            if args.mode == "modified":
                 row["candidate_searches"] = candidate_searches
-            if args.method == "single":
-                row["strict_answer"] = trace[0]["strict_answer"]
-                row["strict_scores"] = score_answer(row["strict_answer"], gold_answer)
-                row["answer_extraction"] = trace[0]["answer_extraction"]
             rows.append(row)
             predictions.write(json.dumps(row) + "\n")
             predictions.flush()
