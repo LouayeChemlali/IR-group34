@@ -266,7 +266,7 @@ def main(modified=False):
                      ["torch", "transformers", "sentence-transformers", "accelerate", "faiss-cpu"]},
     }
     code = Path(__file__).parent
-    folder = code / ("baseline-modified" if modified else "baseline")
+    folder = code / ("modified" if modified else "baseline")
     sources = [folder / "react.py", code / "agent.py", code / "retrieve.py", code / "react_prompt.txt"]
     if modified:
         sources.append(folder / "selection.py")

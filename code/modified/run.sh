@@ -20,4 +20,4 @@ export FAISS_OPT_LEVEL=generic TOKENIZERS_PARALLELISM=false
 export OMP_NUM_THREADS="$SLURM_CPUS_PER_TASK" MKL_NUM_THREADS="$SLURM_CPUS_PER_TASK"
 export HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 HF_HUB_DISABLE_PROGRESS_BARS=1
 
-.venv/bin/python -u code/baseline-modified/react.py "$@"
+.venv/bin/python -u code/modified/react.py "$@"
