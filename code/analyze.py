@@ -26,10 +26,10 @@ def search_stats(name, rows):
 
 
 for dataset, count in [('wiki1', 169), ('ecommerce', 900)]:
-    baseline = json.loads((evidence / f'generation/{dataset}_react/config.json').read_text())
-    modified = json.loads((evidence / f'test/{dataset}_selection/config.json').read_text())
-    original = predictions(f'generation/{dataset}_react')
-    selection = predictions(f'test/{dataset}_selection')
+    baseline = json.loads((evidence / f'phase1/generation/{dataset}_react/config.json').read_text())
+    modified = json.loads((evidence / f'phase2/test/{dataset}_selection/config.json').read_text())
+    original = predictions(f'phase1/generation/{dataset}_react')
+    selection = predictions(f'phase2/test/{dataset}_selection')
     for key in ['model', 'retriever', 'top_k', 'steps', 'temperature', 'top_p', 'seed_per_question', 'split']:
         assert baseline[key] == modified[key]
     assert baseline['source_sha256']['react_prompt.txt'] == modified['source_sha256']['react_prompt.txt']
@@ -76,7 +76,7 @@ for dataset, count in [('wiki1', 169), ('ecommerce', 900)]:
     print(f'same answer without replacements {same}/{len(unchanged)}')
     print(f'no search in either run {no_search}/{count}')
     for name in ['original', 'selection']:
-        path = evidence / f'validation/{dataset}_{name}/metrics.json'
+        path = evidence / f'phase2/validation/{dataset}_{name}/metrics.json'
         validation = json.loads(path.read_text(encoding='utf-8'))
         print(f"validation sm90 {name} {validation['metrics_percent']['SM90']:.2f}%")
     print()
