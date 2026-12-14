@@ -9,7 +9,7 @@
 #SBATCH --job-name=contriever
 #SBATCH --output=logs/baseline_%j.log
 set -euo pipefail
-cd /vol/csedu-nobackup/course/I00041_informationretrieval/users/men
+cd "$SLURM_SUBMIT_DIR"
 export XDG_CACHE_HOME="$PWD/.cache"
 export HF_HOME="$XDG_CACHE_HOME/huggingface" TORCH_HOME="$XDG_CACHE_HOME/torch"
 export CUDA_CACHE_PATH="$XDG_CACHE_HOME/cuda" TMPDIR="$XDG_CACHE_HOME/tmp"
@@ -22,4 +22,4 @@ export OMP_NUM_THREADS="$SLURM_CPUS_PER_TASK" MKL_NUM_THREADS="$SLURM_CPUS_PER_T
 export CUDA_VISIBLE_DEVICES="" TOKENIZERS_PARALLELISM=false
 export HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1
 
-.venv/bin/python -u code/baseline/retrieve.py "$@"
+.venv/bin/python -u code/retrieve.py "$@"

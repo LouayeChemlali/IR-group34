@@ -1,0 +1,19 @@
+{
+  "variant": "entity_novelty_selection",
+  "candidate_k": 10,
+  "passages_per_search": 3,
+  "preserve_rank1": true,
+  "query_reformulation": false,
+  "max_searches": 20,
+  "split": "test",
+  "primary_metric": "entity_recall",
+  "statistical_test": "paired_t_test_two_sided",
+  "family_alpha": 0.05,
+  "per_dataset_alpha": 0.025,
+  "reference": "results/reviewed_20261203/{dataset}_react_test",
+  "jobs": {
+    "wiki1": "12651600",
+    "ecommerce": "12651601"
+  },
+  "analysis_command": ".venv/bin/python code/baseline-modified/compare_test.py --variant selection"
+}

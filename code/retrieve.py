@@ -6,7 +6,7 @@ import os
 from datetime import datetime
 from pathlib import Path
 
-PROJECT = Path(__file__).resolve().parents[2]
+PROJECT = Path(__file__).resolve().parents[1]
 DATA = PROJECT.parent.parent / "shared/trqa/data"
 REFERENCE = PROJECT / "code/total-recall-qa/dataset/TRQA"
 MODEL = PROJECT / "models/contriever-msmarco"

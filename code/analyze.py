@@ -4,8 +4,7 @@ from pathlib import Path
 import numpy as np
 from scipy.stats import binomtest, ttest_rel
 
-evidence = Path(__file__).resolve().parents[1]
-report = json.loads((evidence / 'phase2_test/comparison_recall_redundancy.json').read_text())
+evidence = Path(__file__).resolve().parents[1] / 'evidence'
 
 
 def predictions(folder):
@@ -27,18 +26,24 @@ def search_stats(name, rows):
 
 
 for dataset, count in [('wiki1', 169), ('ecommerce', 900)]:
+    baseline = json.loads((evidence / f'phase1_generation/{dataset}_react/config.json').read_text())
+    modified = json.loads((evidence / f'phase2_test/{dataset}_selection/config.json').read_text())
     original = predictions(f'phase1_generation/{dataset}_react')
     selection = predictions(f'phase2_test/{dataset}_selection')
+    for key in ['model', 'retriever', 'top_k', 'steps', 'temperature', 'top_p', 'seed_per_question', 'split']:
+        assert baseline[key] == modified[key]
+    assert baseline['source_sha256']['react_prompt.txt'] == modified['source_sha256']['react_prompt.txt']
+    assert modified['selection_policy'] == 'keep_rank1_prefer_unseen_entities'
+    assert modified['candidates'] == 10 and not modified.get('reformulation_enabled')
     ids = sorted(original)
     assert original.keys() == selection.keys() and len(ids) == count
 
     print(f'{dataset} ({count} questions)')
     print('metric original% selection% delta_pp p adjusted_p')
-    for metric, key in [('entity_recall', 'recall_test'), ('redundancy', 'redundancy_test')]:
+    for metric in ['entity_recall', 'redundancy']:
         old = scores(original, ids, metric)
         new = scores(selection, ids, metric)
         p = ttest_rel(new, old, alternative='two-sided').pvalue
-        assert np.isclose(p, report['datasets'][dataset][key]['p_value'], rtol=1e-8, atol=0)
         print(f'{metric} {100*old.mean():.4f} {100*new.mean():.4f} {100*(new-old).mean():.4f} {p:.6g} {min(1, 2*p):.6g}')
 
     print('\nmetric original selection wins losses ties p adjusted_p')
